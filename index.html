@@ -112,14 +112,85 @@ ${data[currentStage][g].map(m=>`
 </div>`);
 }
 function subject(m){
-show(`<div class="card">
-<h2>${m}</h2>
-<h3>${currentGrade}</h3>
-<p class="small">أهلاً بك في قسم ${m} على منصة مشكاة.</p>
-<hr>
-<h3 class="gold">المحتوى التعليمي</h3>
-<p class="small">سيتم إضافة الدروس والملخصات والملازم والاختبارات لهذا القسم.</p>
-</div>`);
+function subject(m){
+show(`
+<h2>📖 ${m}</h2>
+
+<div class="card">
+<h3 class="gold">🌟 أهلاً بك في رحلة التعلم</h3>
+<p class="small">
+هنا نتعلم خطوة بخطوة، نفهم الفكرة، ونعرف كيف نستخدمها في حياتنا.
+</p>
+</div>
+
+<div class="card">
+<h3>📚 الفصول والوحدات والدروس</h3>
+
+<details open class="card">
+<summary><b>الفصل الأول</b></summary>
+
+<details class="card">
+<summary><b>الوحدة الأولى</b></summary>
+
+<details class="card">
+<summary><b>الموضوع الأول</b></summary>
+
+<h3 class="gold">💡 مقدمة الموضوع</h3>
+<p class="small">
+في هذا القسم نتعرف على فكرة الموضوع بطريقة بسيطة وممتعة.
+</p>
+
+<h3 class="gold">❓ لماذا ندرس هذا الموضوع؟</h3>
+<p class="small">
+لنعرف أهمية هذه المعرفة وكيف تساعدنا في فهم العالم من حولنا.
+</p>
+
+<h3 class="gold">🎯 أهداف التعلم</h3>
+<ul class="small">
+<li>فهم الفكرة الأساسية.</li>
+<li>معرفة المصطلحات المهمة.</li>
+<li>القدرة على تطبيق ما تعلمناه.</li>
+</ul>
+
+<h3 class="gold">🌍 أين نستخدمه في حياتنا؟</h3>
+<p class="small">
+نتعرف على أمثلة من البيت والمدرسة والشارع والحياة اليومية.
+</p>
+
+<h3 class="gold">📘 الشرح المبسط</h3>
+<p class="small">
+يضاف هنا الشرح التعليمي المعتمد على الكتاب المدرسي.
+</p>
+
+<h3 class="gold">✏️ أمثلة وتطبيقات</h3>
+<p class="small">
+تضاف هنا الأمثلة والتمارين العملية.
+</p>
+
+<h3 class="gold">📝 اختبر فهمك</h3>
+<p class="small">
+تضاف هنا أسئلة قصيرة للتأكد من فهم الموضوع.
+</p>
+
+<h3 class="gold">⭐ خلاصة الدرس</h3>
+<p class="small">
+تضاف هنا أهم الأفكار التي تعلمناها.
+</p>
+
+</details>
+</details>
+</details>
+</div>
+
+<div class="card">
+<h3 class="gold">📌 ملاحظة تعليمية</h3>
+<p class="small">
+هذا نموذج تجريبي لطريقة تنظيم الدروس، وسيتم إدخال الفصول والوحدات والموضوعات الفعلية وفق فهرس الكتاب المدرسي لكل صف ومادة.
+</p>
+</div>
+`);
+}
+
 }
 home();
 </script>
