@@ -3,178 +3,328 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مشكاة التعليمية</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101a30;color:white;font-family:Tahoma,Arial}
-header{text-align:center;padding:25px;border-bottom:1px solid #35415a}
-.logo{font-size:32px;color:#d6ae58;font-weight:bold}
-header p,.muted{color:#b9c4d8;line-height:2}
-main{max-width:950px;margin:auto;padding:22px}
-h2{color:#d6ae58}
-.card{background:#1c2d46;border:1px solid #35415a;border-radius:16px;padding:20px;margin:15px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-button{background:#243b59;color:white;border:1px solid #52647c;padding:16px;border-radius:12px;font-size:16px;cursor:pointer}
-button:hover{background:#345274}
-.gold{color:#d6ae58}
-.back{margin-bottom:18px}
-details{background:#1c2d46;border:1px solid #35415a;border-radius:12px;padding:16px;margin:12px 0}
-summary{cursor:pointer;font-weight:bold;color:#e5c778}
-.lesson{line-height:2.1;color:#dce5f2}
-input{padding:12px;border-radius:8px;width:100%;margin:8px 0}
-footer{text-align:center;color:#9ba9be;padding:25px}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f7fb;color:#243047}
+header{background:linear-gradient(135deg,#123c69,#176b87);color:white;padding:25px 15px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:10px 0 0;color:#dcecf5}
+main{max-width:850px;margin:22px auto;padding:0 14px}
+.card{background:white;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 3px 14px #142b4610}
+h2{color:#164b70;margin-top:5px}
+h3{color:#176b87}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;padding:15px;background:#e8f2f8;color:#164b70;font-size:16px;font-weight:bold;width:100%;transition:.2s}
+button:hover{background:#d2e9f5}
+.primary{background:#176b87;color:white}
+.primary:hover{background:#10566e}
+.back{width:auto;padding:10px 18px;margin-bottom:12px}
+.small{font-size:14px;color:#64748b;line-height:1.8}
+.lesson-box{background:#f1f8fb;padding:15px;border-radius:12px;margin:12px 0;line-height:2}
+.example{font-size:25px;text-align:center;letter-spacing:5px;padding:12px}
+.answer{margin:8px 0;text-align:right}
+.answer button{text-align:right}
+.correct{background:#d8f5df!important;color:#17652a!important}
+.wrong{background:#ffe1e1!important;color:#a32323!important}
+#result{font-weight:bold;margin-top:12px}
+footer{text-align:center;padding:25px;color:#718096;font-size:13px}
+.badge{display:inline-block;background:#e5f3f5;color:#176b87;padding:6px 12px;border-radius:20px;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">☀ مشكاة</div>
-<h2>منصتك التعليمية</h2>
-<p>نفهم العلم ونكتشف أثره في حياتنا</p>
+<h1>مشكاة التعليمية</h1>
+<p>نتعلم اليوم لنصنع مستقبل الغد</p>
 </header>
+
 <main>
-<button id="back" class="back" onclick="goBack()" hidden>⬅ رجوع</button>
 <div id="app"></div>
 </main>
-<footer>© مشكاة التعليمية - جميع الحقوق محفوظة</footer>
+
+<footer>مشكاة التعليمية © 2026</footer>
 
 <script>
-const stages={
-"المرحلة الابتدائية":[
-"الأول الابتدائي","الثاني الابتدائي","الثالث الابتدائي",
-"الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي"],
-"المرحلة المتوسطة":[
-"الأول المتوسط","الثاني المتوسط","الثالث المتوسط"],
-"المرحلة الإعدادية":[
-"الرابع الإعدادي","الخامس الإعدادي","السادس الإعدادي"]
-};
+const app=document.getElementById("app");
+let historyPages=[];
+let currentLesson=null;
 
-const subjects={
-"ابتدائي":["اللغة العربية","الرياضيات","العلوم","التربية الإسلامية","اللغة الإنجليزية","الاجتماعيات"],
-"متوسط":["اللغة العربية","الرياضيات","العلوم","الاجتماعيات","اللغة الإنجليزية","التربية الإسلامية"],
-"إعدادي":["اللغة العربية","الرياضيات","الأحياء","الكيمياء","الفيزياء","اللغة الإنجليزية","التربية الإسلامية"]
-};
+const stages=[
+{name:"المرحلة الابتدائية",grades:["الأول الابتدائي","الثاني الابتدائي","الثالث الابتدائي","الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي"]},
+{name:"المرحلة المتوسطة",grades:["الأول المتوسط","الثاني المتوسط","الثالث المتوسط"]},
+{name:"المرحلة الإعدادية",grades:["الرابع الإعدادي","الخامس الإعدادي","السادس الإعدادي"]}
+];
 
-let history=[];
-let selectedStage="";
-let selectedGrade="";
-let selectedSubject="";
+const subjects=["الرياضيات","اللغة العربية","اللغة الإنكليزية","العلوم","الاجتماعيات","التربية الإسلامية"];
 
-function show(html){
-document.getElementById("app").innerHTML=html;
-document.getElementById("back").hidden=history.length===0;
+const chapters=[
+{
+title:"الفصل الأول: الأنماط والأعداد حتى 20",
+lessons:[
+"الاختبار القبلي",
+"الدرس الأول: الأنماط",
+"الدرس الثاني: العددان 1، 2",
+"الدرس الثالث: العددان 3، 4",
+"الدرس الرابع: العددان 5، 6",
+"الدرس الخامس: الأعداد 7، 8، 9",
+"الدرس السادس: العدد صفر (0)",
+"الدرس السابع: العدد 10",
+"الدرس الثامن: الأعداد 11، 12، 13، 14، 15",
+"الدرس التاسع: الأعداد 16، 17، 18، 19، 20",
+"الدرس العاشر: خطة حل المسألة (استعمل النمط)",
+"مراجعة الفصل الأول"
+]
+},
+{
+title:"الفصل الثاني: مقارنة الأعداد وترتيبها",
+lessons:["الاختبار القبلي","مقارنة الأعداد","السابق والتالي وبين العددين","ترتيب الأعداد","العدد الترتيبي","مراجعة الفصل الثاني"]
 }
-function go(fn){
-history.push(document.getElementById("app").innerHTML);
-fn();
+];
+
+function show(html,save=true){
+if(save)historyPages.push(app.innerHTML);
+app.innerHTML=html;
+window.scrollTo(0,0);
 }
+
 function goBack(){
-if(history.length){
-document.getElementById("app").innerHTML=history.pop();
-document.getElementById("back").hidden=history.length===0;
+if(historyPages.length){
+app.innerHTML=historyPages.pop();
+window.scrollTo(0,0);
+}else home();
 }
+
+function backButton(){
+return `<button class="back" onclick="goBack()">← رجوع</button>`;
 }
+
 function home(){
-history=[];
-show(`<h2>اختر مرحلتك الدراسية</h2>
-<div class="card">
-<p class="muted">أهلاً بك في مشكاة. اختر المرحلة التي تدرس فيها.</p>
+historyPages=[];
+show(`
+<div class="card" style="text-align:center">
+<span class="badge">منصة تعليمية عراقية</span>
+<h2>أهلاً بك في مشكاة التعليمية</h2>
+<p>اختر مرحلتك الدراسية حتى نبدأ رحلة التعلم.</p>
+</div>
 <div class="grid">
-${Object.keys(stages).map((s,i)=>`<button onclick="go(()=>gradeList('${s}'))">${["📚","📘","🎓"][i]}<br>${s}</button>`).join("")}
-</div></div>`);
+${stages.map((s,i)=>`<button class="primary" onclick="gradeList(${i})">${s.name}</button>`).join("")}
+</div>
+`,false);
 }
-function gradeList(s){
-selectedStage=s;
-show(`<h2>${s}</h2><p class="muted">اختر صفك الدراسي.</p>
+
+function gradeList(stageIndex){
+let stage=stages[stageIndex];
+show(`
+${backButton()}
+<div class="card"><h2>${stage.name}</h2><p>اختر الصف الدراسي:</p></div>
 <div class="grid">
-${stages[s].map(g=>`<button onclick="go(()=>subjectList('${g}'))">${g}</button>`).join("")}
-</div>`);
-}
-function subjectList(g){
-selectedGrade=g;
-let type=selectedStage.includes("الابتدائية")?"ابتدائي":selectedStage.includes("المتوسطة")?"متوسط":"إعدادي";
-show(`<h2>${g}</h2><p class="muted">اختر المادة التي تريد دراستها.</p>
-<div class="grid">
-${subjects[type].map(m=>`<button onclick="go(()=>chapterList('${m}'))">📖 ${m}</button>`).join("")}
-</div>`);
-}
-function chapterList(m){
-selectedSubject=m;
-show(`<h2>${m}</h2>
-<p class="muted">${selectedGrade} - اختر الفصل الدراسي.</p>
-<div class="card">
-<button style="width:100%" onclick="go(()=>unitList('الفصل الأول'))">📘 الفصل الأول</button>
-<button style="width:100%;margin-top:12px" onclick="go(()=>unitList('الفصل الثاني'))">📘 الفصل الثاني</button>
-<p class="muted">هذا تنظيم أولي، وتضاف أسماء الفصول والوحدات الرسمية وفق فهرس الكتاب.</p>
-</div>`);
-}
-function unitList(chapter){
-show(`<h2>${chapter}</h2>
-<div class="card">
-<button style="width:100%" onclick="go(()=>topicList('${chapter}','الوحدة الأولى'))">الوحدة الأولى</button>
-<button style="width:100%;margin-top:12px" onclick="go(()=>topicList('${chapter}','الوحدة الثانية'))">الوحدة الثانية</button>
-<p class="muted">أسماء الوحدات الفعلية ستُدخل حسب المنهج المعتمد.</p>
-</div>`);
-}
-function topicList(chapter,unit){
-show(`<h2>${unit}</h2>
-<div class="card">
-<p class="muted">اختر الموضوع التعليمي.</p>
-<button style="width:100%" onclick="go(()=>lesson('${chapter}','${unit}'))">📖 نموذج عرض الموضوع الأول</button>
-<p class="muted">هذا موضوع تجريبي لعرض طريقة تنظيم الدروس، وليس عنواناً من الكتاب الرسمي.</p>
-</div>`);
-}
-function lesson(chapter,unit){
-show(`<h2>📖 نموذج الدرس</h2>
-<p class="muted">${selectedGrade} / ${selectedSubject} / ${chapter} / ${unit}</p>
-
-<div class="card lesson">
-<h3 class="gold">🌟 مقدمة وفكرة الموضوع</h3>
-<p>في بداية كل درس نتعرف على الفكرة بطريقة بسيطة ومشوقة، ونربطها بما نعرفه مسبقاً.</p>
-</div>
-
-<div class="card lesson">
-<h3 class="gold">❓ لماذا ندرس هذا الموضوع؟</h3>
-<p>نتعرف على أهمية الموضوع، وما الذي يضيفه إلى معرفتنا ومهاراتنا.</p>
-</div>
-
-<div class="card lesson">
-<h3 class="gold">🎯 أهداف التعلم</h3>
-<ul>
-<li>أن يفهم الطالب الفكرة الأساسية.</li>
-<li>أن يتعرف على المفاهيم المهمة.</li>
-<li>أن يطبق ما تعلمه في أمثلة مناسبة.</li>
-</ul>
-</div>
-
-<div class="card lesson">
-<h3 class="gold">🌍 أين نستخدمه في حياتنا اليومية؟</h3>
-<p>نربط الدرس بمواقف من البيت والمدرسة والمجتمع والحياة اليومية، وفق طبيعة المادة.</p>
-</div>
-
-<div class="card lesson">
-<h3 class="gold">📘 الشرح خطوة بخطوة</h3>
-<p>يوضع هنا الشرح التفصيلي الصحيح للموضوع، مع أمثلة ورسوم عند الحاجة.</p>
-</div>
-
-<div class="card lesson">
-<h3 class="gold">✏️ أمثلة وتطبيقات</h3>
-<p>تضاف أمثلة محلولة وتدريبات تساعد الطالب على الفهم والتطبيق.</p>
-</div>
-
-<div class="card lesson">
-<h3 class="gold">📝 اختبر فهمك</h3>
-<p>ما فائدة ربط الدرس بالحياة اليومية؟</p>
-<button onclick="document.getElementById('answer').hidden=false">إظهار الإجابة</button>
-<p id="answer" hidden>يساعدنا على فهم أهمية ما نتعلمه وتطبيقه في مواقف الحياة.</p>
-</div>
-
-<div class="card lesson">
-<h3 class="gold">⭐ خلاصة الدرس</h3>
-<p>تكتب هنا خلاصة مركزة لأهم ما تعلمناه.</p>
+${stage.grades.map(g=>`<button onclick="subjectList('${g}')">${g}</button>`).join("")}
 </div>
 `);
 }
+
+function subjectList(grade){
+show(`
+${backButton()}
+<div class="card"><h2>${grade}</h2><p>اختر المادة الدراسية:</p></div>
+<div class="grid">
+${subjects.map(s=>`<button onclick="openSubject('${grade}','${s}')">${s}</button>`).join("")}
+</div>
+`);
+}
+
+function openSubject(grade,subject){
+if(grade==="الأول الابتدائي" && subject==="الرياضيات"){
+chapterList();
+return;
+}
+show(`
+${backButton()}
+<div class="card">
+<h2>${subject}</h2>
+<p>${grade}</p>
+<div class="lesson-box">
+سيتم إضافة محتوى هذه المادة وفق المنهج العراقي.
+<br>نعمل على تجهيز الدروس والشرح والأنشطة التعليمية.
+</div>
+</div>
+`);
+}
+
+function chapterList(){
+show(`
+${backButton()}
+<div class="card">
+<h2>الرياضيات – الأول الابتدائي</h2>
+<p>اختر الفصل الدراسي:</p>
+</div>
+<div class="grid">
+${chapters.map((c,i)=>`<button onclick="lessonList(${i})">${c.title}</button>`).join("")}
+</div>
+`);
+}
+
+function lessonList(chapterIndex){
+let chapter=chapters[chapterIndex];
+show(`
+${backButton()}
+<div class="card">
+<h2>${chapter.title}</h2>
+<p>اختر الدرس الذي تريد تعلمه:</p>
+</div>
+<div class="grid">
+${chapter.lessons.map((l,i)=>`<button onclick="openLesson(${chapterIndex},${i})">${l}</button>`).join("")}
+</div>
+`);
+}
+
+function openLesson(chapterIndex,lessonIndex){
+let chapter=chapters[chapterIndex];
+let title=chapter.lessons[lessonIndex];
+currentLesson={chapterIndex,lessonIndex,title};
+
+if(chapterIndex===0 && lessonIndex===1){
+patternsLesson();
+return;
+}
+
+let numberMatch=title.match(/الأعداد?[^:]*|العددان[^:]*/);
+let intro="في هذا الدرس سنتعلم فكرة جديدة في الرياضيات بطريقة سهلة وممتعة.";
+let example="شاهد الأمثلة وحاول أن تفكر في الإجابة بنفسك.";
+show(`
+${backButton()}
+<div class="card">
+<span class="badge">الرياضيات | الصف الأول</span>
+<h2>${title}</h2>
+<div class="lesson-box">
+<h3>مقدمة الدرس</h3>
+${intro}
+</div>
+<div class="lesson-box">
+<h3>لماذا ندرس هذا الموضوع؟</h3>
+حتى نتعلم العد والتفكير وحل المسائل ونستخدم الرياضيات في حياتنا اليومية.
+</div>
+<div class="lesson-box">
+<h3>أهداف التعلم</h3>
+<ul>
+<li>أن يتعرف المتعلم إلى موضوع الدرس.</li>
+<li>أن يفهم الفكرة الأساسية.</li>
+<li>أن يحل أمثلة بسيطة بنفسه.</li>
+</ul>
+</div>
+<div class="lesson-box">
+<h3>أين نستخدمه في الحياة؟</h3>
+نستخدم الرياضيات عند عد الأشياء والألعاب والكتب والأقلام.
+</div>
+<div class="lesson-box">
+<h3>الشرح المبسط</h3>
+${example}
+</div>
+<div class="lesson-box">
+<h3>تدريب</h3>
+<p>هل أنت مستعد لمواصلة التعلم؟</p>
+<button class="primary" onclick="alert('أحسنت! واصل التعلم في مشكاة.')">أنا مستعد</button>
+</div>
+<div class="lesson-box">
+<h3>ملخص الدرس</h3>
+تعلمنا عنوان الدرس وأهدافه وأهمية الرياضيات في حياتنا.
+</div>
+</div>
+`);
+}
+
+function patternsLesson(){
+show(`
+${backButton()}
+<div class="card">
+<span class="badge">الرياضيات | الأول الابتدائي</span>
+<h2>الدرس الأول: الأنماط</h2>
+
+<div class="lesson-box">
+<h3>مقدمة الدرس</h3>
+هل لاحظت أن بعض الأشياء تتكرر بترتيب معين؟
+مثل ألوان الملابس أو الأشكال أو زخارف البيوت؟
+هذا الترتيب المتكرر نسميه النمط.
+</div>
+
+<div class="lesson-box">
+<h3>لماذا ندرس الأنماط؟</h3>
+حتى نتعلم الملاحظة والترتيب والتوقع، ونعرف ما الشكل الذي يأتي بعد ذلك.
+</div>
+
+<div class="lesson-box">
+<h3>أهداف التعلم</h3>
+<ul>
+<li>أن يتعرف المتعلم إلى معنى النمط.</li>
+<li>أن يلاحظ الأشياء المتكررة.</li>
+<li>أن يكمل نمطاً بسيطاً.</li>
+<li>أن ينشئ نمطاً من الأشكال.</li>
+</ul>
+</div>
+
+<div class="lesson-box">
+<h3>أين نستخدم الأنماط في حياتنا؟</h3>
+<ul>
+<li>في ترتيب ألوان الملابس.</li>
+<li>في زخارف البيوت.</li>
+<li>في ترتيب الألعاب.</li>
+<li>في تكرار أيام الأسبوع.</li>
+</ul>
+</div>
+
+<div class="lesson-box">
+<h3>الشرح المبسط</h3>
+النمط هو ترتيب يتكرر وفق قاعدة معينة.
+
+<p>مثال الأول:</p>
+<div class="example">🔴 🔵 🔴 🔵 🔴 ؟</div>
+نلاحظ أن الأحمر ثم الأزرق يتكرران.
+إذن الشكل التالي هو الأزرق 🔵.
+
+<p>مثال الثاني:</p>
+<div class="example">⭐ 🌙 ⭐ 🌙 ⭐ ؟</div>
+الشكل التالي هو الهلال 🌙.
+</div>
+
+<div class="lesson-box">
+<h3>نشاط تفاعلي</h3>
+<p><b>اختر الشكل الذي يكمل النمط:</b></p>
+<div class="example">🟢 🟡 🟢 🟡 🟢 ؟</div>
+<div class="answer"><button onclick="checkPattern(this,false)">🟢 الدائرة الخضراء</button></div>
+<div class="answer"><button onclick="checkPattern(this,true)">🟡 الدائرة الصفراء</button></div>
+<div class="answer"><button onclick="checkPattern(this,false)">🔵 الدائرة الزرقاء</button></div>
+<p id="result"></p>
+</div>
+
+<div class="lesson-box">
+<h3>ملخص الدرس</h3>
+<ul>
+<li>النمط هو ترتيب يتكرر.</li>
+<li>نبحث عن الشيء الذي يتكرر.</li>
+<li>نستخدم قاعدة التكرار لمعرفة الشكل التالي.</li>
+</ul>
+</div>
+
+<button class="primary" onclick="lessonList(0)">العودة إلى دروس الفصل</button>
+</div>
+`);
+}
+
+function checkPattern(button,isCorrect){
+let result=document.getElementById("result");
+if(isCorrect){
+button.classList.add("correct");
+result.innerText="أحسنت! إجابة صحيحة، لأن النمط يتكرر: أخضر ثم أصفر.";
+result.style.color="green";
+}else{
+button.classList.add("wrong");
+result.innerText="حاول مرة أخرى. لاحظ ترتيب الألوان.";
+result.style.color="red";
+}
+}
+
 home();
 </script>
 </body>
