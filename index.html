@@ -2,171 +2,126 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101a30">
-  <title>مِشكاة | منصتك التعليمية</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #101a30;
-      color: white;
-    }
-
-    header {
-      padding: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #35415a;
-    }
-
-    .logo {
-      color: #d6ae58;
-      font-size: 29px;
-      font-weight: bold;
-    }
-
-    header span {
-      color: #cbd1df;
-      font-size: 13px;
-    }
-
-    .hero {
-      padding: 55px 22px;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: 32px;
-      line-height: 1.7;
-    }
-
-    .hero h1 span {
-      color: #d6ae58;
-    }
-
-    .hero p {
-      color: #c0c7d5;
-      line-height: 2;
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 14px 28px;
-      background: #d6ae58;
-      color: #101a30;
-      text-decoration: none;
-      border-radius: 10px;
-      font-weight: bold;
-    }
-
-    .section {
-      padding: 25px 20px;
-    }
-
-    .section h2 {
-      color: #d6ae58;
-      margin-bottom: 20px;
-    }
-
-    .card {
-      background: #1b2942;
-      border: 1px solid #35415a;
-      padding: 22px;
-      border-radius: 14px;
-      margin-bottom: 15px;
-    }
-
-    .card h3 {
-      margin-top: 0;
-    }
-
-    .card p {
-      color: #c0c7d5;
-    }
-
-    .card a {
-      color: #e4c477;
-      text-decoration: none;
-    }
-
-    footer {
-      padding: 25px;
-      text-align: center;
-      color: #b5bdcd;
-      border-top: 1px solid #35415a;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشكاة التعليمية</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101a30;color:white;font-family:Tahoma,Arial}
+header{padding:22px;text-align:center;border-bottom:1px solid #35415a}
+.logo{color:#d6ae58;font-size:30px;font-weight:bold}
+header p{color:#b9c4d8}
+main{max-width:850px;margin:auto;padding:22px}
+h2{color:#d6ae58}
+.card{background:#1c2d46;border:1px solid #35415a;
+border-radius:16px;padding:24px;margin:15px 0}
+button{background:#243b59;color:white;border:1px solid #52647c;
+padding:17px;border-radius:12px;font-size:17px;cursor:pointer}
+button:hover{background:#345274}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.gold{color:#d6ae58}
+#back{margin-bottom:20px}
+.small{color:#b9c4d8;line-height:2}
+footer{text-align:center;color:#9ba9be;padding:30px}
+</style>
 </head>
-
 <body>
+<header>
+<div class="logo">☀ مشكاة</div>
+<h2>منصتك التعليمية</h2>
+<p>طريقك نحو العلم والنجاح</p>
+</header>
 
-  <header>
-    <div class="logo">مِشكاة</div>
-    <span>العلم نور والمستقبل يبدأ هنا</span>
-  </header>
+<main>
+<button id="back" onclick="goBack()" style="display:none">⬅ رجوع</button>
+<div id="app"></div>
+</main>
 
-  <section class="hero">
-    <h1>
-      أهلاً بك في<br>
-      <span>منصة مِشكاة التعليمية</span>
-    </h1>
+<footer>© مشكاة التعليمية - جميع الحقوق محفوظة</footer>
 
-    <p>
-      رحلتك نحو التفوق تبدأ من هنا.
-      تعلم، اختبر نفسك، وحقق أحلامك.
-    </p>
+<script>
+const data = {
+"المرحلة الابتدائية": {
+"الأول الابتدائي":["اللغة العربية","الرياضيات","العلوم","التربية الإسلامية","اللغة الإنجليزية"],
+"الثاني الابتدائي":["اللغة العربية","الرياضيات","العلوم","التربية الإسلامية","اللغة الإنجليزية"],
+"الثالث الابتدائي":["اللغة العربية","الرياضيات","العلوم","التربية الإسلامية","اللغة الإنجليزية"],
+"الرابع الابتدائي":["اللغة العربية","الرياضيات","العلوم","التربية الإسلامية","اللغة الإنجليزية","الاجتماعيات"],
+"الخامس الابتدائي":["اللغة العربية","الرياضيات","العلوم","التربية الإسلامية","اللغة الإنجليزية","الاجتماعيات"],
+"السادس الابتدائي":["اللغة العربية","الرياضيات","العلوم","التربية الإسلامية","اللغة الإنجليزية","الاجتماعيات"]
+},
+"المرحلة المتوسطة": {
+"الأول المتوسط":["اللغة العربية","الرياضيات","العلوم","الاجتماعيات","اللغة الإنجليزية","التربية الإسلامية"],
+"الثاني المتوسط":["اللغة العربية","الرياضيات","الأحياء","الكيمياء","الفيزياء","الاجتماعيات","اللغة الإنجليزية","التربية الإسلامية"],
+"الثالث المتوسط":["اللغة العربية","الرياضيات","الأحياء","الكيمياء","الفيزياء","الاجتماعيات","اللغة الإنجليزية","التربية الإسلامية"]
+},
+"المرحلة الإعدادية": {
+"الرابع الإعدادي":["العربية","الإنجليزية","الرياضيات","التربية الإسلامية"],
+"الخامس الإعدادي":["العربية","الإنجليزية","الرياضيات","التربية الإسلامية"],
+"السادس الإعدادي":["العربية","الإنجليزية","الرياضيات","التربية الإسلامية"]
+}
+};
 
-    <a href="#stages" class="btn">ابدأ رحلتك التعليمية</a>
-  </section>
+let history=[];
+let currentStage="";
+let currentGrade="";
 
-  <section class="section" id="stages">
-    <h2>اختر مرحلتك الدراسية</h2>
-
-    <div class="card">
-      <h3>📘 المرحلة المتوسطة</h3>
-      <p>دروس ومراجعات واختبارات لجميع الصفوف.</p>
-      <a href="#subjects">اكتشف المواد ←</a>
-    </div>
-
-    <div class="card">
-      <h3>🎓 المرحلة الإعدادية</h3>
-      <p>محتوى تعليمي يساعدك على الاستعداد للامتحانات.</p>
-      <a href="#subjects">اكتشف المواد ←</a>
-    </div>
-  </section>
-
-  <section class="section" id="subjects">
-    <h2>ماذا تقدم مشكاة؟</h2>
-
-    <div class="card">
-      <h3>📚 مكتبة المحاضرات</h3>
-      <p>مصادر تعليمية منظمة حسب المرحلة والمادة.</p>
-    </div>
-
-    <div class="card">
-      <h3>📝 بنك الأسئلة</h3>
-      <p>تدرب واختبر معلوماتك باستمرار.</p>
-    </div>
-
-    <div class="card">
-      <h3>🤖 المساعد الذكي</h3>
-      <p>مساعد تعليمي لمساعدتك على فهم دروسك.</p>
-    </div>
-  </section>
-
-  <footer>
-    مِشكاة © 2026
-    <p>العلم نور، ومشكاة طريقك إليه.</p>
-  </footer>
-
+function show(html){
+document.getElementById("app").innerHTML=html;
+document.getElementById("back").style.display=history.length?"block":"none";
+}
+function navigate(fn){
+history.push(document.getElementById("app").innerHTML);
+fn();
+}
+function goBack(){
+if(history.length){
+document.getElementById("app").innerHTML=history.pop();
+document.getElementById("back").style.display=history.length?"block":"none";
+}
+}
+function home(){
+history=[];
+show(`
+<h2>اختر مرحلتك الدراسية</h2>
+<div class="card">
+<p class="small">مرحباً بك في منصة مشكاة التعليمية. اختر مرحلتك للبدء.</p>
+<div class="grid">
+${Object.keys(data).map((s,i)=>`
+<button onclick="navigate(()=>stage('${s}'))">
+${["📚","📘","🎓"][i]}<br>${s}
+</button>`).join("")}
+</div>
+</div>`);
+}
+function stage(s){
+currentStage=s;
+show(`<h2>${s}</h2><div class="grid">
+${Object.keys(data[s]).map(g=>`
+<button onclick="navigate(()=>grade('${g}'))">${g}</button>
+`).join("")}
+</div>`);
+}
+function grade(g){
+currentGrade=g;
+show(`<h2>${g}</h2>
+<p class="small">اختر المادة الدراسية التي تريد دراستها.</p>
+<div class="grid">
+${data[currentStage][g].map(m=>`
+<button onclick="navigate(()=>subject('${m}'))">📖 ${m}</button>
+`).join("")}
+</div>`);
+}
+function subject(m){
+show(`<div class="card">
+<h2>${m}</h2>
+<h3>${currentGrade}</h3>
+<p class="small">أهلاً بك في قسم ${m} على منصة مشكاة.</p>
+<hr>
+<h3 class="gold">المحتوى التعليمي</h3>
+<p class="small">سيتم إضافة الدروس والملخصات والملازم والاختبارات لهذا القسم.</p>
+</div>`);
+}
+home();
+</script>
 </body>
 </html>
