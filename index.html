@@ -7,118 +7,115 @@
 <title>مشكاة التعليمية</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f7fb;color:#243047}
-header{background:linear-gradient(135deg,#123c69,#176b87);color:white;padding:25px 15px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{margin:10px 0 0;color:#dcecf5}
-main{max-width:850px;margin:22px auto;padding:0 14px}
-.card{background:white;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 3px 14px #142b4610}
-h2{color:#164b70;margin-top:5px}
-h3{color:#176b87}
+body{margin:0;background:#f3f6fa;color:#243247;font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#102f50,#087e83);color:white;padding:27px 16px;text-align:center}
+header h1{font-size:32px;margin:0}
+header p{color:#d7eeee;margin:10px 0}
+main{max-width:950px;margin:20px auto;padding:0 14px}
+.card{background:white;padding:19px;border-radius:17px;margin:14px 0;box-shadow:0 4px 15px #102f5010}
+h2{color:#125c70;margin-top:5px}
+h3{color:#087e83}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
-button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;padding:15px;background:#e8f2f8;color:#164b70;font-size:16px;font-weight:bold;width:100%;transition:.2s}
-button:hover{background:#d2e9f5}
-.primary{background:#176b87;color:white}
-.primary:hover{background:#10566e}
-.back{width:auto;padding:10px 18px;margin-bottom:12px}
-.small{font-size:14px;color:#64748b;line-height:1.8}
-.lesson-box{background:#f1f8fb;padding:15px;border-radius:12px;margin:12px 0;line-height:2}
-.example{font-size:25px;text-align:center;letter-spacing:5px;padding:12px}
-.answer{margin:8px 0;text-align:right}
-.answer button{text-align:right}
-.correct{background:#d8f5df!important;color:#17652a!important}
-.wrong{background:#ffe1e1!important;color:#a32323!important}
-#result{font-weight:bold;margin-top:12px}
+button{font-family:inherit;border:0;border-radius:12px;padding:15px;background:#e7f1f5;color:#12536a;font-weight:bold;font-size:15px;cursor:pointer}
+button:hover{background:#d4e9ed}
+.primary{background:#087e83;color:white}
+.primary:hover{background:#06696d}
+.back{margin-bottom:12px;padding:10px 17px}
+input{width:100%;padding:15px;border:1px solid #d6e0e8;border-radius:12px;font-family:inherit;font-size:16px;outline:none}
+input:focus{border-color:#087e83}
+.muted{color:#64748b;font-size:14px;line-height:1.9}
+.tag{display:inline-block;background:#e4f5f1;color:#087e83;padding:7px 12px;border-radius:20px;font-size:13px}
+.resource{border:1px solid #e3ebef;padding:15px;border-radius:12px;margin:10px 0}
+.resource h3{margin:0 0 8px}
 footer{text-align:center;padding:25px;color:#718096;font-size:13px}
-.badge{display:inline-block;background:#e5f3f5;color:#176b87;padding:6px 12px;border-radius:20px;font-size:13px}
+.empty{text-align:center;padding:25px;color:#64748b;background:#f5f8fa;border-radius:12px;line-height:2}
 </style>
 </head>
 <body>
-
 <header>
 <h1>مشكاة التعليمية</h1>
-<p>نتعلم اليوم لنصنع مستقبل الغد</p>
+<p>ملازم • حلول • ملخصات • أسئلة وزارية</p>
 </header>
 
 <main>
 <div id="app"></div>
 </main>
 
-<footer>مشكاة التعليمية © 2026</footer>
+<footer>مشكاة التعليمية © 2026 - منصة تعليمية عراقية</footer>
 
 <script>
 const app=document.getElementById("app");
 let historyPages=[];
-let currentLesson=null;
 
 const stages=[
-{name:"المرحلة الابتدائية",grades:["الأول الابتدائي","الثاني الابتدائي","الثالث الابتدائي","الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي"]},
-{name:"المرحلة المتوسطة",grades:["الأول المتوسط","الثاني المتوسط","الثالث المتوسط"]},
-{name:"المرحلة الإعدادية",grades:["الرابع الإعدادي","الخامس الإعدادي","السادس الإعدادي"]}
+{ name:"الابتدائية",grades:["الأول الابتدائي","الثاني الابتدائي","الثالث الابتدائي","الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي"]},
+{ name:"المتوسطة",grades:["الأول المتوسط","الثاني المتوسط","الثالث المتوسط"]},
+{ name:"الإعدادية",grades:["الرابع الإعدادي","الخامس الإعدادي","السادس الإعدادي"]}
 ];
 
-const subjects=["الرياضيات","اللغة العربية","اللغة الإنكليزية","العلوم","الاجتماعيات","التربية الإسلامية"];
-
-const chapters=[
-{
-title:"الفصل الأول: الأنماط والأعداد حتى 20",
-lessons:[
-"الاختبار القبلي",
-"الدرس الأول: الأنماط",
-"الدرس الثاني: العددان 1، 2",
-"الدرس الثالث: العددان 3، 4",
-"الدرس الرابع: العددان 5، 6",
-"الدرس الخامس: الأعداد 7، 8، 9",
-"الدرس السادس: العدد صفر (0)",
-"الدرس السابع: العدد 10",
-"الدرس الثامن: الأعداد 11، 12، 13، 14، 15",
-"الدرس التاسع: الأعداد 16، 17، 18، 19، 20",
-"الدرس العاشر: خطة حل المسألة (استعمل النمط)",
-"مراجعة الفصل الأول"
-]
-},
-{
-title:"الفصل الثاني: مقارنة الأعداد وترتيبها",
-lessons:["الاختبار القبلي","مقارنة الأعداد","السابق والتالي وبين العددين","ترتيب الأعداد","العدد الترتيبي","مراجعة الفصل الثاني"]
-}
+const subjects=[
+"الإسلامية","اللغة العربية","اللغة الإنكليزية","الرياضيات",
+"العلوم","الأحياء","الكيمياء","الفيزياء","الاجتماعيات",
+"التاريخ","الجغرافية","الحاسوب","التربية الوطنية"
 ];
+
+const categories=[
+"الملازم","الملخصات","حلول التمارين","الأسئلة الوزارية","المراجعات","الاختبارات"
+];
+
+let selected={grade:"",subject:"",category:""};
 
 function show(html,save=true){
 if(save)historyPages.push(app.innerHTML);
 app.innerHTML=html;
 window.scrollTo(0,0);
 }
-
-function goBack(){
+function back(){
 if(historyPages.length){
 app.innerHTML=historyPages.pop();
 window.scrollTo(0,0);
 }else home();
 }
-
 function backButton(){
-return `<button class="back" onclick="goBack()">← رجوع</button>`;
+return `<button class="back" onclick="back()">← رجوع</button>`;
 }
 
 function home(){
 historyPages=[];
 show(`
 <div class="card" style="text-align:center">
-<span class="badge">منصة تعليمية عراقية</span>
-<h2>أهلاً بك في مشكاة التعليمية</h2>
-<p>اختر مرحلتك الدراسية حتى نبدأ رحلة التعلم.</p>
+<span class="tag">منصة تعليمية عراقية</span>
+<h2>أهلاً بك في مشكاة</h2>
+<p>كل ما يحتاجه الطالب من ملازم وحلول وملخصات في مكان واحد.</p>
 </div>
+
+<div class="card">
+<h3>ابحث عن ملزمة أو مادة</h3>
+<input id="searchInput" placeholder="اكتب اسم الصف أو المادة أو الملزمة..." oninput="searchSite(this.value)">
+<div id="searchResults"></div>
+</div>
+
+<div class="card">
+<h2>اختر المرحلة الدراسية</h2>
 <div class="grid">
-${stages.map((s,i)=>`<button class="primary" onclick="gradeList(${i})">${s.name}</button>`).join("")}
+${stages.map((s,i)=>`<button class="primary" onclick="grades(${i})">المرحلة ${s.name}</button>`).join("")}
+</div>
+</div>
+
+<div class="card">
+<h3>أقسام مشكاة</h3>
+<div class="grid">
+${categories.map(c=>`<button onclick="generalCategory('${c}')">${c}</button>`).join("")}
+</div>
 </div>
 `,false);
 }
 
-function gradeList(stageIndex){
-let stage=stages[stageIndex];
+function grades(index){
+let stage=stages[index];
 show(`
 ${backButton()}
-<div class="card"><h2>${stage.name}</h2><p>اختر الصف الدراسي:</p></div>
+<div class="card"><h2>المرحلة ${stage.name}</h2><p>اختر الصف الدراسي:</p></div>
 <div class="grid">
 ${stage.grades.map(g=>`<button onclick="subjectList('${g}')">${g}</button>`).join("")}
 </div>
@@ -126,203 +123,103 @@ ${stage.grades.map(g=>`<button onclick="subjectList('${g}')">${g}</button>`).joi
 }
 
 function subjectList(grade){
+selected.grade=grade;
 show(`
 ${backButton()}
-<div class="card"><h2>${grade}</h2><p>اختر المادة الدراسية:</p></div>
+<div class="card">
+<h2>${grade}</h2>
+<p>اختر المادة التي تريدها:</p>
+</div>
 <div class="grid">
-${subjects.map(s=>`<button onclick="openSubject('${grade}','${s}')">${s}</button>`).join("")}
+${subjects.map(s=>`<button onclick="categoryList('${s}')">${s}</button>`).join("")}
 </div>
 `);
 }
 
-function openSubject(grade,subject){
-if(grade==="الأول الابتدائي" && subject==="الرياضيات"){
-chapterList();
-return;
+function categoryList(subject){
+selected.subject=subject;
+show(`
+${backButton()}
+<div class="card">
+<h2>${selected.grade}</h2>
+<h3>${subject}</h3>
+<p>شنو المحتوى اللي تبحث عنه؟</p>
+</div>
+<div class="grid">
+${categories.map(c=>`<button onclick="showResources('${c}')">${c}</button>`).join("")}
+</div>
+`);
 }
+
+function showResources(category){
+selected.category=category;
+show(`
+${backButton()}
+<div class="card">
+<span class="tag">${selected.grade}</span>
+<h2>${selected.subject}</h2>
+<h3>${category}</h3>
+<p class="muted">المحتوى الخاص بهذا القسم سيظهر هنا بعد إضافته والتحقق من مصدره.</p>
+<div class="empty">
+<h3>نعمل على تجهيز المحتوى</h3>
+سيتم إضافة ${category} لمادة ${selected.subject} وفق الصف المختار.
+<br>
+لن نضع ملفات وهمية أو روابط غير موثوقة.
+</div>
+</div>
+`);
+}
+
+function generalCategory(category){
+show(`
+${backButton()}
+<div class="card">
+<h2>${category}</h2>
+<p>اختر المرحلة والصف والمادة للوصول إلى المحتوى المطلوب.</p>
+<button class="primary" onclick="home()">اختيار الصف الدراسي</button>
+</div>
+`);
+}
+
+function searchSite(value){
+let box=document.getElementById("searchResults");
+if(!box)return;
+let q=value.trim().toLowerCase();
+if(!q){box.innerHTML="";return;}
+let matches=[];
+stages.forEach((s,i)=>{
+s.grades.forEach(g=>{
+if(g.toLowerCase().includes(q)){
+matches.push(`<button onclick="subjectList('${g}')">${g}</button>`);
+}
+});
+});
+subjects.forEach(s=>{
+if(s.toLowerCase().includes(q)){
+matches.push(`<button onclick="searchSubject('${s}')">${s}</button>`);
+}
+});
+categories.forEach(c=>{
+if(c.toLowerCase().includes(q)){
+matches.push(`<button onclick="generalCategory('${c}')">${c}</button>`);
+}
+});
+box.innerHTML=matches.length?
+`<div class="grid" style="margin-top:12px">${matches.join("")}</div>`:
+`<p class="muted">لم نجد نتيجة مطابقة. جرّب كلمة أخرى.</p>`;
+}
+
+function searchSubject(subject){
 show(`
 ${backButton()}
 <div class="card">
 <h2>${subject}</h2>
-<p>${grade}</p>
-<div class="lesson-box">
-سيتم إضافة محتوى هذه المادة وفق المنهج العراقي.
-<br>نعمل على تجهيز الدروس والشرح والأنشطة التعليمية.
-</div>
-</div>
-`);
-}
-
-function chapterList(){
-show(`
-${backButton()}
-<div class="card">
-<h2>الرياضيات – الأول الابتدائي</h2>
-<p>اختر الفصل الدراسي:</p>
+<p>اختر الصف أولاً حتى نعرض محتوى المادة الصحيح.</p>
 </div>
 <div class="grid">
-${chapters.map((c,i)=>`<button onclick="lessonList(${i})">${c.title}</button>`).join("")}
+${stages.map((s,i)=>`<button onclick="grades(${i})">المرحلة ${s.name}</button>`).join("")}
 </div>
 `);
-}
-
-function lessonList(chapterIndex){
-let chapter=chapters[chapterIndex];
-show(`
-${backButton()}
-<div class="card">
-<h2>${chapter.title}</h2>
-<p>اختر الدرس الذي تريد تعلمه:</p>
-</div>
-<div class="grid">
-${chapter.lessons.map((l,i)=>`<button onclick="openLesson(${chapterIndex},${i})">${l}</button>`).join("")}
-</div>
-`);
-}
-
-function openLesson(chapterIndex,lessonIndex){
-let chapter=chapters[chapterIndex];
-let title=chapter.lessons[lessonIndex];
-currentLesson={chapterIndex,lessonIndex,title};
-
-if(chapterIndex===0 && lessonIndex===1){
-patternsLesson();
-return;
-}
-
-let numberMatch=title.match(/الأعداد?[^:]*|العددان[^:]*/);
-let intro="في هذا الدرس سنتعلم فكرة جديدة في الرياضيات بطريقة سهلة وممتعة.";
-let example="شاهد الأمثلة وحاول أن تفكر في الإجابة بنفسك.";
-show(`
-${backButton()}
-<div class="card">
-<span class="badge">الرياضيات | الصف الأول</span>
-<h2>${title}</h2>
-<div class="lesson-box">
-<h3>مقدمة الدرس</h3>
-${intro}
-</div>
-<div class="lesson-box">
-<h3>لماذا ندرس هذا الموضوع؟</h3>
-حتى نتعلم العد والتفكير وحل المسائل ونستخدم الرياضيات في حياتنا اليومية.
-</div>
-<div class="lesson-box">
-<h3>أهداف التعلم</h3>
-<ul>
-<li>أن يتعرف المتعلم إلى موضوع الدرس.</li>
-<li>أن يفهم الفكرة الأساسية.</li>
-<li>أن يحل أمثلة بسيطة بنفسه.</li>
-</ul>
-</div>
-<div class="lesson-box">
-<h3>أين نستخدمه في الحياة؟</h3>
-نستخدم الرياضيات عند عد الأشياء والألعاب والكتب والأقلام.
-</div>
-<div class="lesson-box">
-<h3>الشرح المبسط</h3>
-${example}
-</div>
-<div class="lesson-box">
-<h3>تدريب</h3>
-<p>هل أنت مستعد لمواصلة التعلم؟</p>
-<button class="primary" onclick="alert('أحسنت! واصل التعلم في مشكاة.')">أنا مستعد</button>
-</div>
-<div class="lesson-box">
-<h3>ملخص الدرس</h3>
-تعلمنا عنوان الدرس وأهدافه وأهمية الرياضيات في حياتنا.
-</div>
-</div>
-`);
-}
-
-function patternsLesson(){
-show(`
-${backButton()}
-<div class="card">
-<span class="badge">الرياضيات | الأول الابتدائي</span>
-<h2>الدرس الأول: الأنماط</h2>
-
-<div class="lesson-box">
-<h3>مقدمة الدرس</h3>
-هل لاحظت أن بعض الأشياء تتكرر بترتيب معين؟
-مثل ألوان الملابس أو الأشكال أو زخارف البيوت؟
-هذا الترتيب المتكرر نسميه النمط.
-</div>
-
-<div class="lesson-box">
-<h3>لماذا ندرس الأنماط؟</h3>
-حتى نتعلم الملاحظة والترتيب والتوقع، ونعرف ما الشكل الذي يأتي بعد ذلك.
-</div>
-
-<div class="lesson-box">
-<h3>أهداف التعلم</h3>
-<ul>
-<li>أن يتعرف المتعلم إلى معنى النمط.</li>
-<li>أن يلاحظ الأشياء المتكررة.</li>
-<li>أن يكمل نمطاً بسيطاً.</li>
-<li>أن ينشئ نمطاً من الأشكال.</li>
-</ul>
-</div>
-
-<div class="lesson-box">
-<h3>أين نستخدم الأنماط في حياتنا؟</h3>
-<ul>
-<li>في ترتيب ألوان الملابس.</li>
-<li>في زخارف البيوت.</li>
-<li>في ترتيب الألعاب.</li>
-<li>في تكرار أيام الأسبوع.</li>
-</ul>
-</div>
-
-<div class="lesson-box">
-<h3>الشرح المبسط</h3>
-النمط هو ترتيب يتكرر وفق قاعدة معينة.
-
-<p>مثال الأول:</p>
-<div class="example">🔴 🔵 🔴 🔵 🔴 ؟</div>
-نلاحظ أن الأحمر ثم الأزرق يتكرران.
-إذن الشكل التالي هو الأزرق 🔵.
-
-<p>مثال الثاني:</p>
-<div class="example">⭐ 🌙 ⭐ 🌙 ⭐ ؟</div>
-الشكل التالي هو الهلال 🌙.
-</div>
-
-<div class="lesson-box">
-<h3>نشاط تفاعلي</h3>
-<p><b>اختر الشكل الذي يكمل النمط:</b></p>
-<div class="example">🟢 🟡 🟢 🟡 🟢 ؟</div>
-<div class="answer"><button onclick="checkPattern(this,false)">🟢 الدائرة الخضراء</button></div>
-<div class="answer"><button onclick="checkPattern(this,true)">🟡 الدائرة الصفراء</button></div>
-<div class="answer"><button onclick="checkPattern(this,false)">🔵 الدائرة الزرقاء</button></div>
-<p id="result"></p>
-</div>
-
-<div class="lesson-box">
-<h3>ملخص الدرس</h3>
-<ul>
-<li>النمط هو ترتيب يتكرر.</li>
-<li>نبحث عن الشيء الذي يتكرر.</li>
-<li>نستخدم قاعدة التكرار لمعرفة الشكل التالي.</li>
-</ul>
-</div>
-
-<button class="primary" onclick="lessonList(0)">العودة إلى دروس الفصل</button>
-</div>
-`);
-}
-
-function checkPattern(button,isCorrect){
-let result=document.getElementById("result");
-if(isCorrect){
-button.classList.add("correct");
-result.innerText="أحسنت! إجابة صحيحة، لأن النمط يتكرر: أخضر ثم أصفر.";
-result.style.color="green";
-}else{
-button.classList.add("wrong");
-result.innerText="حاول مرة أخرى. لاحظ ترتيب الألوان.";
-result.style.color="red";
-}
 }
 
 home();
