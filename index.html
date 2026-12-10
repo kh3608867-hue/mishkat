@@ -29,12 +29,19 @@ input:focus{border-color:#087e83}
 .resource h3{margin:0 0 8px}
 footer{text-align:center;padding:25px;color:#718096;font-size:13px}
 .empty{text-align:center;padding:25px;color:#64748b;background:#f5f8fa;border-radius:12px;line-height:2}
+.chapter{border:1px solid #dce9ed;background:#fff;padding:15px;border-radius:13px;margin:12px 0}
+.chapter button{width:100%;text-align:right}
+.video{background:#fff;border:1px solid #e3ebef;padding:14px;border-radius:13px;margin:14px 0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#111}
+.video a{display:inline-block;margin-top:10px;color:#087e83;font-weight:bold;text-decoration:none}
+.notice{background:#fff8e7;color:#765a19;border:1px solid #f0dfad;padding:13px;border-radius:12px;line-height:1.9;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>مشكاة التعليمية</h1>
-<p>ملازم • حلول • ملخصات • أسئلة وزارية</p>
+<p>ملازم • حلول • ملخصات • أسئلة وزارية • فيديوهات تعليمية</p>
 </header>
 
 <main>
@@ -48,9 +55,9 @@ const app=document.getElementById("app");
 let historyPages=[];
 
 const stages=[
-{ name:"الابتدائية",grades:["الأول الابتدائي","الثاني الابتدائي","الثالث الابتدائي","الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي"]},
-{ name:"المتوسطة",grades:["الأول المتوسط","الثاني المتوسط","الثالث المتوسط"]},
-{ name:"الإعدادية",grades:["الرابع الإعدادي","الخامس الإعدادي","السادس الإعدادي"]}
+{name:"الابتدائية",grades:["الأول الابتدائي","الثاني الابتدائي","الثالث الابتدائي","الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي"]},
+{name:"المتوسطة",grades:["الأول المتوسط","الثاني المتوسط","الثالث المتوسط"]},
+{name:"الإعدادية",grades:["الرابع الإعدادي","الخامس الإعدادي","السادس الإعدادي"]}
 ];
 
 const subjects=[
@@ -60,22 +67,96 @@ const subjects=[
 ];
 
 const categories=[
-"الملازم","الملخصات","حلول التمارين","الأسئلة الوزارية","المراجعات","الاختبارات"
+"الملازم","الملخصات","حلول التمارين","الأسئلة الوزارية",
+"المراجعات","الاختبارات","الفيديوهات التعليمية"
 ];
 
 let selected={grade:"",subject:"",category:""};
+
+/* فيديوهات الفيزياء - الثالث المتوسط - الأستاذ علي السوداني */
+const physicsChapters=[
+{
+name:"الفصل الأول: الكهربائية الساكنة",
+videos:[
+{title:"المحاضرة 1 - مقدمة الكهربائية الساكنة",id:"7hd04_ncfJI"},
+{title:"المحاضرة 2 - الشحنة الكهربائية",id:"Sf7GJPbLGQs"},
+{title:"المحاضرة 3 - شحن المادة بالكهربائية والكشاف",id:"NM7Ot-0-JX0"},
+{title:"المحاضرة 4",id:"guQZvXnjtp8"},
+{title:"المحاضرة 5 - مسائل قانون كولوم",id:"H1xTQ8RLZys"},
+{title:"المحاضرة 6",id:"QzfQ5ZDHxN4"},
+{title:"المحاضرة 7 - حل أسئلة الفصل",id:"OshgLPwnCUE"}
+]
+},
+{
+name:"الفصل الثاني: المغناطيسية",
+videos:[
+{title:"المحاضرة 1 - مفهوم المغناطيسية",id:"CBWgLeVXPCk"},
+{title:"المحاضرة 2 - القوى بين الأقطاب المغناطيسية",id:"vDOHNFvZltU"},
+{title:"المحاضرة 3 - المحاضرة الأخيرة للفصل",id:"qgVj6H3tvTQ"}
+]
+},
+{
+name:"الفصل الثالث",
+videos:[
+{title:"المحاضرة 1 - حركة الشحنات والتيار الكهربائي",id:"LqzlEow_OjE"},
+{title:"المحاضرة 5 - ربط التوالي والتوازي",id:"vNtjQrmVKgs"},
+{title:"المحاضرة 6 - الدائرة القصيرة وحل أسئلة الفصل",id:"WqnT0b47PtY"}
+]
+},
+{
+name:"الفصل الرابع: البطاريات",
+videos:[
+{title:"المحاضرة 1 - البطاريات",id:"jyhRY4sCHZQ"}
+]
+},
+{
+name:"الفصل الخامس",
+videos:[
+{title:"المحاضرة 3 - الكهرباء في بيوتنا",id:"ybBIFIjVlwY"},
+{title:"المحاضرة 4 - أسئلة الفصل",id:"lvmcZdDhnn8"}
+]
+},
+{
+name:"الفصل السادس",
+videos:[
+{title:"المحاضرة 1 - الكهربائية والمغناطيسية",id:"AUnX-yVy5Co"},
+{title:"المحاضرة 2 - المغناطيس الكهربائي",id:"jUhufxzZdSk"}
+]
+},
+{
+name:"الفصل السابع",
+videos:[
+{title:"المحاضرة 1 - المحولة الكهربائية الجزء الأول",id:"5fPa5X_myZY"}
+]
+},
+{
+name:"الفصل الثامن",
+videos:[
+{title:"المحاضرة 2 - المحاضرة الأخيرة للثالث المتوسط",id:"9pYSEEqgTC0"}
+]
+}
+];
+
+const focusedReview=[
+{title:"المراجعة المركزة - المحاضرة الأولى",id:"cHF3puieu6Y"},
+{title:"المراجعة المركزة - المحاضرة الثانية",id:"bsfNwaBMSvI"},
+{title:"المراجعة المركزة - المحاضرة الثالثة",id:"9ekhmFKQfaY"},
+{title:"المراجعة المركزة للمسائل",id:"4iqy_fEHh9E"}
+];
 
 function show(html,save=true){
 if(save)historyPages.push(app.innerHTML);
 app.innerHTML=html;
 window.scrollTo(0,0);
 }
+
 function back(){
 if(historyPages.length){
 app.innerHTML=historyPages.pop();
 window.scrollTo(0,0);
 }else home();
 }
+
 function backButton(){
 return `<button class="back" onclick="back()">← رجوع</button>`;
 }
@@ -86,7 +167,7 @@ show(`
 <div class="card" style="text-align:center">
 <span class="tag">منصة تعليمية عراقية</span>
 <h2>أهلاً بك في مشكاة</h2>
-<p>كل ما يحتاجه الطالب من ملازم وحلول وملخصات في مكان واحد.</p>
+<p>كل ما يحتاجه الطالب من ملازم وحلول وملخصات وفيديوهات تعليمية في مكان واحد.</p>
 </div>
 
 <div class="card">
@@ -153,6 +234,16 @@ ${categories.map(c=>`<button onclick="showResources('${c}')">${c}</button>`).joi
 
 function showResources(category){
 selected.category=category;
+
+if(
+selected.grade==="الثالث المتوسط" &&
+selected.subject==="الفيزياء" &&
+category==="الفيديوهات التعليمية"
+){
+physicsVideosPage();
+return;
+}
+
 show(`
 ${backButton()}
 <div class="card">
@@ -167,6 +258,103 @@ ${backButton()}
 لن نضع ملفات وهمية أو روابط غير موثوقة.
 </div>
 </div>
+`);
+}
+
+/* صفحة فصول الفيزياء */
+function physicsVideosPage(){
+show(`
+${backButton()}
+<div class="card">
+<span class="tag">الثالث المتوسط</span>
+<h2>فيزياء الثالث المتوسط</h2>
+<h3>الأستاذ علي السوداني</h3>
+<p class="muted">اختر الفصل الذي تريد مشاهدة محاضراته.</p>
+<a href="https://www.youtube.com/@alsudaneali" target="_blank" rel="noopener" style="color:#087e83;font-weight:bold">قناة الأستاذ على يوتيوب</a>
+</div>
+
+<div class="notice">
+تنبيه: هذه المحاضرات التي توفرت روابطها وتحققنا منها. القائمة ليست ضماناً باكتمال جميع محاضرات كل فصل، وسنضيف الروابط الناقصة بعد التحقق منها.
+</div>
+
+<div class="card">
+<h2>فصول الكتاب</h2>
+${physicsChapters.map((chapter,i)=>`
+<div class="chapter">
+<button onclick="openPhysicsChapter(${i})">
+${chapter.name}
+<span style="float:left">${chapter.videos.length} محاضرة متاحة　⌄</span>
+</button>
+</div>
+`).join("")}
+</div>
+
+<div class="card">
+<h3>المراجعة المركزة</h3>
+<p class="muted">محاضرات مراجعة منفصلة عن شرح الفصول.</p>
+<button class="primary" onclick="openFocusedReview()">عرض محاضرات المراجعة</button>
+</div>
+
+<div class="card">
+<h3>المصدر الرسمي</h3>
+<p class="muted">يمكن متابعة الإعلانات والمحاضرات الجديدة من قناة الأستاذ على تلغرام.</p>
+<a href="https://t.me/ALSudaneAli" target="_blank" rel="noopener" style="color:#087e83;font-weight:bold">قناة الأستاذ علي السوداني على تلغرام</a>
+</div>
+`);
+}
+
+/* عرض محاضرات الفصل */
+function openPhysicsChapter(index){
+let chapter=physicsChapters[index];
+
+show(`
+${backButton()}
+<div class="card">
+<span class="tag">فيزياء الثالث المتوسط</span>
+<h2>${chapter.name}</h2>
+<p class="muted">محاضرات الأستاذ علي السوداني المتوفرة لهذا الفصل.</p>
+</div>
+
+${chapter.videos.map((video,i)=>`
+<div class="video">
+<h3>${video.title}</h3>
+<iframe
+src="https://www.youtube-nocookie.com/embed/${video.id}"
+title="${video.title}"
+loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen>
+</iframe>
+<a href="https://www.youtube.com/watch?v=${video.id}" target="_blank" rel="noopener">
+مشاهدة الفيديو على يوتيوب ↗
+</a>
+</div>
+`).join("")}
+`);
+}
+
+/* المراجعة المركزة */
+function openFocusedReview(){
+show(`
+${backButton()}
+<div class="card">
+<h2>المراجعة المركزة - فيزياء الثالث المتوسط</h2>
+<p class="muted">هذه محاضرات مراجعة وليست بديلاً عن شرح الفصول.</p>
+</div>
+${focusedReview.map(video=>`
+<div class="video">
+<h3>${video.title}</h3>
+<iframe
+src="https://www.youtube-nocookie.com/embed/${video.id}"
+title="${video.title}"
+loading="lazy"
+allowfullscreen>
+</iframe>
+<a href="https://www.youtube.com/watch?v=${video.id}" target="_blank" rel="noopener">
+مشاهدة الفيديو على يوتيوب ↗
+</a>
+</div>
+`).join("")}
 `);
 }
 
@@ -186,7 +374,9 @@ let box=document.getElementById("searchResults");
 if(!box)return;
 let q=value.trim().toLowerCase();
 if(!q){box.innerHTML="";return;}
+
 let matches=[];
+
 stages.forEach((s,i)=>{
 s.grades.forEach(g=>{
 if(g.toLowerCase().includes(q)){
@@ -194,19 +384,36 @@ matches.push(`<button onclick="subjectList('${g}')">${g}</button>`);
 }
 });
 });
+
 subjects.forEach(s=>{
 if(s.toLowerCase().includes(q)){
 matches.push(`<button onclick="searchSubject('${s}')">${s}</button>`);
 }
 });
+
 categories.forEach(c=>{
 if(c.toLowerCase().includes(q)){
 matches.push(`<button onclick="generalCategory('${c}')">${c}</button>`);
 }
 });
+
+if(
+"فيزياء الثالث المتوسط علي السوداني".includes(q) ||
+q.includes("علي السوداني")
+){
+matches.push(`<button onclick="openPhysicsFromSearch()">فيزياء الثالث المتوسط - علي السوداني</button>`);
+}
+
 box.innerHTML=matches.length?
 `<div class="grid" style="margin-top:12px">${matches.join("")}</div>`:
 `<p class="muted">لم نجد نتيجة مطابقة. جرّب كلمة أخرى.</p>`;
+}
+
+function openPhysicsFromSearch(){
+selected.grade="الثالث المتوسط";
+selected.subject="الفيزياء";
+selected.category="الفيديوهات التعليمية";
+physicsVideosPage();
 }
 
 function searchSubject(subject){
